@@ -30,6 +30,20 @@
 			output-high;
 		};
 	};
+
+	tp_sec_vdd_en_default: tp_sec_vdd_en_default {
+		mux {
+			pins = "gpio30";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio30";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
 };
 
 &soc {
@@ -53,6 +67,18 @@
 		gpio = <&tlmm 25 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&display_sec_vci_en_default>;
+	};
+
+	tp_sec_vdd: display_gpio_regulator@4 {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "tp_sec_vdd";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-enable-ramp-delay = <1000>;
+		enable-active-high;
+		gpio = <&tlmm 30 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&tp_sec_vdd_en_default>;
 	};
 };
 
@@ -169,4 +195,49 @@
 
 &mdss_mdp {
 	connectors = <&sde_dsi &sde_dsi1 &smmu_sde_unsec &sde_wb1 &sde_wb2 &sde_rscc>;
+};
+
+&qupv3_se3_i2c {
+	status = "ok";
+	qcom,touch-active = "focaltech,fts_ts";
+
+	focaltech@38 {
+		compatible = "focaltech,fts_ts";
+		reg = <0x38>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <135 0x2008>;
+		focaltech,reset-gpio = <&tlmm 133 0>;
+		focaltech,irq-gpio = <&tlmm 135 0x2008>;
+		focaltech,max-touch-number = <10>;
+		focaltech,display-coords = <0 0 720 960>;
+		focaltech,touch-type = "secondary";
+		vdd-supply = <&tp_sec_vdd>;
+		pinctrl-names = "pmx_sec_ts_active", "pmx_sec_ts_suspend", "pmx_sec_ts_release";
+		pinctrl-0 = <&sec_ts_active>;
+		pinctrl-1 = <&sec_ts_int_suspend &sec_ts_reset_suspend>;
+		pinctrl-2 = <&sec_ts_release>;
+		panel = <&dsi_nv3051f_sec_720p_video>;
+	};
+};
+
+&qupv3_se4_i2c {
+	status = "ok";
+	qcom,touch-active = "focaltech,fts_ts";
+
+	focaltech@38 {
+		compatible = "focaltech,fts_ts";
+		reg = <0x38>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <129 0x2008>;
+		focaltech,reset-gpio = <&tlmm 128 0>;
+		focaltech,irq-gpio = <&tlmm 129 0x2008>;
+		focaltech,max-touch-number = <10>;
+		focaltech,display-coords = <0 0 720 1200>;
+		vdd-supply = <&L22B>;
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend", "pmx_ts_release";
+		pinctrl-0 = <&ts_active>;
+		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+		pinctrl-2 = <&ts_release>;
+		panel = <&dsi_nv3051f_720p_video>;
+	};
 };
