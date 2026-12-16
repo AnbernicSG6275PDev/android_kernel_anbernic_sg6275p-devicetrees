@@ -226,3 +226,7 @@
 		};
 	};
 };
+
+&pmxr2230_rgb {
+	/delete-node/ blue;
+};
