@@ -213,4 +213,16 @@
 			linux,can-disable;
 		};
 	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		yellow {
+			label = "yellow";
+			gpios = <&tlmm 4 0>;
+			linux,default-trigger = "none";
+			default-state = "off";
+			retain-state-suspended;
+		};
+	};
 };
