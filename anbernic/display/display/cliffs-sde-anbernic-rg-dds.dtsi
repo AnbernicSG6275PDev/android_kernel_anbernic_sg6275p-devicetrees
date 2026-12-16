@@ -83,7 +83,7 @@
 };
 
 &dsi_nv3051f_720p_video {
-	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_nv3051f>;
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_amoled>;
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_pwm";
 	qcom,mdss-dsi-bl-min-level = <1>;
 	qcom,mdss-dsi-bl-max-level = <4095>;

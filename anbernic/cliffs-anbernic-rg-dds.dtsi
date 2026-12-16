@@ -117,7 +117,7 @@
 			};
 		};
 
-		key_assist_default: key_assist_default {
+		key_assistant_default: key_assistant_default {
 			mux {
 				pins = "gpio68";
 				function = "gpio";
@@ -161,7 +161,7 @@
 	};
 
 	gpio_key {
-		pinctrl-0 = <&key_vol_up_default>, <&hall_int_default>, <&key_r_default>, <&key_home_default>, <&key_display_default>, <&key_assist_default>;
+		pinctrl-0 = <&key_vol_up_default>, <&hall_int_default>, <&key_r_default>, <&key_home_default>, <&key_display_default>, <&key_assistant_default>;
 
 		hall_switch {
 			label = "hall_switch";
@@ -203,11 +203,11 @@
 			linux,can-disable;
 		};
 
-		assist {
-			label = "assist";
+		assistant {
+			label = "assistant";
 			gpios = <&tlmm 68 GPIO_ACTIVE_LOW>;
 			linux,input-type = <1>;
-			linux,code = <KEY_ASSIST>;
+			linux,code = <KEY_ASSISTANT>;
 			gpio-key,wakeup;
 			debounce-interval = <15>;
 			linux,can-disable;
