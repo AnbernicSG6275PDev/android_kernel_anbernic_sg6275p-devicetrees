@@ -87,7 +87,8 @@
 			config {
 				pins = "gpio69";
 				drive-strength = <2>;
-				bias-disable;
+				bias-pull-up;
+				input-enable;
 			};
 		};
 
@@ -100,7 +101,8 @@
 			config {
 				pins = "gpio15";
 				drive-strength = <2>;
-				bias-disable;
+				bias-pull-up;
+				input-enable;
 			};
 		};
 
@@ -113,7 +115,8 @@
 			config {
 				pins = "gpio136";
 				drive-strength = <2>;
-				bias-disable;
+				bias-pull-up;
+				input-enable;
 			};
 		};
 
@@ -126,7 +129,8 @@
 			config {
 				pins = "gpio68";
 				drive-strength = <2>;
-				bias-disable;
+				bias-pull-up;
+				input-enable;
 			};
 		};
 	};
