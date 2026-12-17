@@ -173,7 +173,7 @@
 };
 
 &sde_dsi {
-	pwms = <&pmxr2230_pwm_3 0 0>;
+	pwms = <&pmxr2230_pwm 2 0>;
 
 	pinctrl-names = "panel_active", "panel_suspend", "pwm_pin";
 	pinctrl-2 = <&lcd_backlight_pwm_default>;
@@ -185,7 +185,7 @@
 	vddio-supply = <&display_sec_iovcc>;
 	vci-supply = <&display_sec_vci>;
 
-	pwms = <&pmxr2230_pwm_4 0 0>;
+	pwms = <&pmxr2230_pwm 3 0>;
 
 	pinctrl-names = "panel_active", "panel_suspend", "pwm_pin";
 	pinctrl-2 = <&lcd_sec_backlight_pwm_default>;
