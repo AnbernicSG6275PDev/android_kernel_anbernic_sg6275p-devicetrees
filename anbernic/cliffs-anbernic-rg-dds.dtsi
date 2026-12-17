@@ -78,34 +78,6 @@
 	};
 
 	key_nav {
-		key_r_default: key_r_default {
-			mux {
-				pins = "gpio69";
-				function = "gpio";
-			};
-
-			config {
-				pins = "gpio69";
-				drive-strength = <2>;
-				bias-pull-up;
-				input-enable;
-			};
-		};
-
-		key_home_default: key_home_default {
-			mux {
-				pins = "gpio15";
-				function = "gpio";
-			};
-
-			config {
-				pins = "gpio15";
-				drive-strength = <2>;
-				bias-pull-up;
-				input-enable;
-			};
-		};
-
 		key_display_default: key_display_default {
 			mux {
 				pins = "gpio136";
@@ -138,7 +110,7 @@
 
 &soc {
 	gpio_key {
-		pinctrl-0 = <&key_vol_up_default>, <&hall_int_default>, <&key_r_default>, <&key_home_default>, <&key_display_default>, <&key_assistant_default>;
+		pinctrl-0 = <&key_vol_up_default>, <&hall_int_default>, <&key_display_default>, <&key_assistant_default>;
 
 		hall_switch {
 			label = "hall_switch";
@@ -147,26 +119,6 @@
 			linux,code = <SW_LID>;
 			gpio-key,wakeup;
 			debounce-interval = <200>;
-			linux,can-disable;
-		};
-
-		r {
-			label = "r";
-			gpios = <&tlmm 69 GPIO_ACTIVE_LOW>;
-			linux,input-type = <1>;
-			linux,code = <KEY_BACK>;
-			gpio-key,wakeup;
-			debounce-interval = <15>;
-			linux,can-disable;
-		};
-
-		home {
-			label = "home";
-			gpios = <&tlmm 15 GPIO_ACTIVE_LOW>;
-			linux,input-type = <1>;
-			linux,code = <KEY_HOME>;
-			gpio-key,wakeup;
-			debounce-interval = <15>;
 			linux,can-disable;
 		};
 
@@ -264,11 +216,267 @@
 	};
 };
 
+&tlmm {
+	key_joystick {
+		key_up_default: key_up_default {
+			mux {
+				pins = "gpio66";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio66";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_down_default: key_down_default {
+			mux {
+				pins = "gpio55";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio55";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_left_default: key_left_default {
+			mux {
+				pins = "gpio54";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio54";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_right_default: key_right_default {
+			mux {
+				pins = "gpio47";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio47";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_a_default: key_a_default {
+			mux {
+				pins = "gpio100";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio100";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_b_default: key_b_default {
+			mux {
+				pins = "gpio116";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio116";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_y_default: key_y_default {
+			mux {
+				pins = "gpio131";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio131";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_x_default: key_x_default {
+			mux {
+				pins = "gpio117";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio117";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_l1_default: key_l1_default {
+			mux {
+				pins = "gpio44";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio44";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_l2_default: key_l2_default {
+			mux {
+				pins = "gpio65";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio65";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_l3_default: key_l3_default {
+			mux {
+				pins = "gpio76";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio76";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_r1_default: key_r1_default {
+			mux {
+				pins = "gpio150";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio150";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_r2_default: key_r2_default {
+			mux {
+				pins = "gpio157";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio157";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_r3_default: key_r3_default {
+			mux {
+				pins = "gpio67";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio67";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_start_default: key_start_default {
+			mux {
+				pins = "gpio74";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio74";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_select_default: key_select_default {
+			mux {
+				pins = "gpio75";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio75";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_home_default: key_home_default {
+			mux {
+				pins = "gpio15";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio15";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_rg_default: key_rg_default {
+			mux {
+				pins = "gpio69";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio69";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	};
+};
+
 &qupv3_se2_spi {
 	spi-max-frequency = <1400000>;
 	status = "okay";
 
-	anbernic_joystick@0 {
+	joystick: anbernic_joystick@0 {
 		compatible = "anbernic,joystick";
 		reg = <0>;
 
@@ -291,5 +499,29 @@
 		r3-gpio = <&tlmm 67 GPIO_ACTIVE_LOW>;
 		start-gpio = <&tlmm 74 GPIO_ACTIVE_LOW>;
 		select-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
+		home-gpio = <&tlmm 15 GPIO_ACTIVE_LOW>;
+		back-gpio = <&tlmm 69 GPIO_ACTIVE_LOW>; // RG key
+
+		anbernic,layout-nintendo;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_up_default>,
+			<&key_down_default>,
+			<&key_left_default>,
+			<&key_right_default>,
+			<&key_a_default>,
+			<&key_b_default>,
+			<&key_y_default>,
+			<&key_x_default>,
+			<&key_l1_default>,
+			<&key_l2_default>,
+			<&key_l3_default>,
+			<&key_r1_default>,
+			<&key_r2_default>,
+			<&key_r3_default>,
+			<&key_start_default>,
+			<&key_select_default>,
+			<&key_home_default>,
+			<&key_rg_default>;
 	};
 };

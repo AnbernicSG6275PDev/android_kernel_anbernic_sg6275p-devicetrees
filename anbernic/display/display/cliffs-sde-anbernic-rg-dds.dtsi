@@ -241,3 +241,8 @@
 		panel = <&dsi_nv3051f_720p_video>;
 	};
 };
+
+&joystick {
+	panel = <&dsi_nv3051f_720p_video>;
+	secondary-panel = <&dsi_nv3051f_sec_720p_video>;
+};
