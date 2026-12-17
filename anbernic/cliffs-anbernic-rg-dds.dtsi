@@ -134,36 +134,9 @@
 			};
 		};
 	};
-
-	hall_switch_vdd_default: hall_switch_vdd_default {
-		mux {
-			pins = "gpio46";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio46";
-			drive-strength = <2>;   /* 2 mA */
-			bias-disable;           /* NO PULL */
-			output-high;
-		};
-	};
 };
 
 &soc {
-	hall_switch_regulator: hall_switch_regulator {
-		compatible = "qti-regulator-fixed";
-		regulator-name = "hall_switch_regulator";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		regulator-enable-ramp-delay = <1000>;
-		gpio = <&tlmm 46 0>;
-		enable-active-high;
-		regulator-boot-on;
-		pinctrl-names = "default";
-		pinctrl-0 = <&hall_switch_vdd_default>;
-	};
-
 	gpio_key {
 		pinctrl-0 = <&key_vol_up_default>, <&hall_int_default>, <&key_r_default>, <&key_home_default>, <&key_display_default>, <&key_assistant_default>;
 
@@ -233,4 +206,90 @@
 
 &pmxr2230_rgb {
 	/delete-node/ blue;
+};
+
+&tlmm {
+	mcu_vdd_default: mcu_vdd_default {
+		mux {
+			pins = "gpio45";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio45";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+
+	hall_stick_vdd_default: hall_stick_vdd_default {
+		mux {
+			pins = "gpio46";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio46";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+};
+
+&soc {
+	mcu_vdd_regulator: mcu_vdd_regulator {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "mcu_vdd_regulator";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-enable-ramp-delay = <1000>;
+		gpio = <&tlmm 45 0>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&mcu_vdd_default>;
+	};
+
+	hall_stick_vdd_regulator: hall_stick_vdd_regulator {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "hall_stick_vdd_regulator";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-enable-ramp-delay = <1000>;
+		gpio = <&tlmm 46 0>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hall_stick_vdd_default>;
+	};
+};
+
+&qupv3_se2_spi {
+	spi-max-frequency = <1400000>;
+	status = "okay";
+
+	anbernic_joystick@0 {
+		compatible = "anbernic,joystick";
+		reg = <0>;
+
+		vdd-supply = <&mcu_vdd_regulator>;
+		hall-supply = <&hall_stick_vdd_regulator>;
+
+		up-gpio = <&tlmm 66 GPIO_ACTIVE_LOW>;
+		down-gpio = <&tlmm 55 GPIO_ACTIVE_LOW>;
+		left-gpio = <&tlmm 54 GPIO_ACTIVE_LOW>;
+		right-gpio = <&tlmm 47 GPIO_ACTIVE_LOW>;
+		a-gpio = <&tlmm 100 GPIO_ACTIVE_LOW>;
+		b-gpio = <&tlmm 116 GPIO_ACTIVE_LOW>;
+		y-gpio = <&tlmm 131 GPIO_ACTIVE_LOW>;
+		x-gpio = <&tlmm 117 GPIO_ACTIVE_LOW>;
+		l1-gpio = <&tlmm 44 GPIO_ACTIVE_LOW>;
+		l2-gpio = <&tlmm 65 GPIO_ACTIVE_LOW>;
+		l3-gpio = <&tlmm 76 GPIO_ACTIVE_LOW>;
+		r1-gpio = <&tlmm 150 GPIO_ACTIVE_LOW>;
+		r2-gpio = <&tlmm 157 GPIO_ACTIVE_LOW>;
+		r3-gpio = <&tlmm 67 GPIO_ACTIVE_LOW>;
+		start-gpio = <&tlmm 74 GPIO_ACTIVE_LOW>;
+		select-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
+	};
 };
